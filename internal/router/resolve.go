@@ -235,6 +235,8 @@ func resolveHandler(h *handler.Handler, spec RouteSpec) gin.HandlerFunc {
 		return h.AIPolishProduct
 	case "AIController.polishArticle":
 		return h.AIPolishArticle
+	case "AIController.polishSetting":
+		return h.AIPolishSetting
 	case "ArticleController.save":
 		return h.ArticleAdd
 	case "VoucherController.save":

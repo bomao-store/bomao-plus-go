@@ -46,8 +46,9 @@ func NewDeepSeekClient(apiKey string) *Client {
 }
 
 type chatMessage struct {
-	Role    string `json:"role"`
-	Content string `json:"content"`
+	Role             string `json:"role"`
+	Content          string `json:"content"`
+	ReasoningContent string `json:"reasoning_content,omitempty"`
 }
 
 type chatRequest struct {
@@ -60,8 +61,14 @@ type chatRequest struct {
 
 type chatResponse struct {
 	Choices []struct {
-		Message chatMessage `json:"message"`
+		Message      chatMessage `json:"message"`
+		FinishReason string      `json:"finish_reason"`
 	} `json:"choices"`
+	Usage *struct {
+		PromptTokens     int `json:"prompt_tokens"`
+		CompletionTokens int `json:"completion_tokens"`
+		TotalTokens      int `json:"total_tokens"`
+	} `json:"usage"`
 	Error *struct {
 		Message string `json:"message"`
 	} `json:"error"`
@@ -124,9 +131,16 @@ func (c *Client) Chat(ctx context.Context, systemPrompt, userPrompt string, maxT
 	if len(parsed.Choices) == 0 {
 		return "", errors.New("DeepSeek 未返回内容")
 	}
-	content := strings.TrimSpace(parsed.Choices[0].Message.Content)
+	choice := parsed.Choices[0]
+	if choice.FinishReason == "length" {
+		return "", errors.New("DeepSeek 输出被截断（max_tokens 不足），请调大该字段的 MaxTokens 或缩短输入")
+	}
+	content := strings.TrimSpace(choice.Message.Content)
 	if content == "" {
-		return "", errors.New("DeepSeek 返回内容为空")
+		if strings.TrimSpace(choice.Message.ReasoningContent) != "" {
+			return "", errors.New("DeepSeek 只返回了推理内容，没有返回最终正文；请调大 MaxTokens，或将 DEEPSEEK_MODEL 换成非推理模型")
+		}
+		return "", fmt.Errorf("DeepSeek 返回内容为空（finish_reason=%s）", choice.FinishReason)
 	}
 	return content, nil
 }
