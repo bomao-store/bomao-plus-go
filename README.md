@@ -126,6 +126,8 @@ bomao-plus-go/
 ├── testdata/              # Java 路由基线 java_routes.json
 ├── docs/                  # permissions.md、entities.md
 ├── upload/                # 本地上传目录（不入库）
+├── .env.example           # 环境变量示例
+├── .dockerignore
 ├── Dockerfile
 ├── docker-compose.yml
 └── Makefile
@@ -151,7 +153,7 @@ CREATE DATABASE `buykjzh-server` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_u
 
 ### 2. 配置环境变量
 
-仓库暂无 `.env.example`，请手动创建 `.env`（至少包含以下配置）：
+复制 `.env.example` 为 `.env`，并按实际环境填写（至少包含以下配置）：
 
 ```dotenv
 SERVER_PORT=8081
