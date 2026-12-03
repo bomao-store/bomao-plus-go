@@ -213,7 +213,7 @@ type resellerMenuSeed struct {
 }
 
 var resellerMenus = []resellerMenuSeed{
-	{520, 0, "分销管理", "/reseller", "", 0, 91, "", "ApartmentOutlined"},
+	{520, 0, "分销管理", "/reseller", "", 0, 10, "", "ApartmentOutlined"},
 	{521, 520, "分销概览", "/reseller/dashboard", "/reseller/dashboard", 0, 1, "", "ProfileOutlined"},
 	{522, 520, "分销商审核", "/reseller/profile", "/reseller/profile", 0, 2, "", "IdcardOutlined"},
 	{523, 520, "分销域名", "/reseller/domain", "/reseller/domain", 0, 3, "", "ApartmentOutlined"},

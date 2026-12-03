@@ -213,7 +213,7 @@ type integrationMenuSeed struct {
 }
 
 var integrationMenus = []integrationMenuSeed{
-	{550, 0, "对接管理", "/integration", "", 0, 93, "", "LinkOutlined"},
+	{550, 0, "对接管理", "/integration", "", 0, 11, "", "LinkOutlined"},
 	{551, 550, "连接管理", "/integration/connection", "/integration/connection", 0, 1, "", "LinkOutlined"},
 	{552, 550, "商品映射", "/integration/mapping", "/integration/mapping", 0, 2, "", "AppstoreOutlined"},
 	{553, 550, "采购单管理", "/integration/procurement", "/integration/procurement", 0, 3, "", "ShoppingOutlined"},
