@@ -299,7 +299,7 @@ func driverFamily(driver string) string {
 	switch {
 	case d == "alipay" || strings.HasPrefix(d, "alipay_"):
 		return "alipay"
-	case d == "epusdt":
+	case strings.HasPrefix(d, "epusdt"):
 		return "epusdt"
 	case strings.HasPrefix(d, "epay"):
 		return "epay"
