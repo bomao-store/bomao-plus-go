@@ -1,1 +1,0 @@
-import{a9 as n}from"./index-CDYWfsK0.js";function o(r){if(r==null||r==="")return"";const t=Number(r);return Number.isNaN(t)?String(r):t.toFixed(2)}function m(r){if(r==null||r==="")return"";if(typeof r=="number"&&String(r).length===10)return n(r*1e3).format("YYYY-MM-DD HH:mm:ss");const t=n(r);return t.isValid()?t.format("YYYY-MM-DD HH:mm:ss"):String(r)}export{o as a,m as f};

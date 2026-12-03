@@ -1,1 +1,0 @@
-import{F as a,a as s,c as n,T as c,D as r,k as l}from"./index-CDYWfsK0.js";const _={style:{padding:"12px"}},u={__name:"etyldt8B",setup(p){const e=l("1234567890128"),t=r({height:60,fontSize:14,format:"EAN13"});return(i,d)=>{const o=a("ele-bar-code");return s(),n("div",_,[c(o,{value:e.value,tag:"svg",options:t},null,8,["value","options"])])}}};export{u as default};

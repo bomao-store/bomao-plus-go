@@ -1,0 +1,1 @@
+import{_ as o,F as s,a,c as n,T as c,w as l,J as r}from"./index-C_Ep6QBZ.js";const _={},p={style:{padding:"12px"}};function d(i,e){const t=s("ele-copyable");return a(),n("div",p,[c(t,null,{default:l(()=>[...e[0]||(e[0]=[r("This is a copyable text.",-1)])]),_:1})])}const x=o(_,[["render",d]]);export{x as default};
