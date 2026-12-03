@@ -1,0 +1,1 @@
+@charset "UTF-8";.demo-card-grid{column-count:2;column-gap:16px}.demo-card-grid>.ele-card{break-inside:avoid}@media screen and (max-width:1200px){.demo-card-grid{display:flex!important;flex-direction:column!important}}

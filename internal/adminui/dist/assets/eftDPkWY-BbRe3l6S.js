@@ -1,0 +1,1 @@
+import{_ as o,F as n,a as s,c as a,T as t}from"./index-CDYWfsK0.js";const c={},p={style:{padding:"12px",display:"flex","align-items":"center",gap:"20px"}};function r(_,l){const e=n("ele-dot");return s(),a("div",p,[t(e,{text:"运行中"}),t(e,{type:"danger",text:"启动异常",ripple:!1}),t(e,{type:"info",text:"已销毁",size:"12px"})])}const i=o(c,[["render",r]]);export{i as default};

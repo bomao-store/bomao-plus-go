@@ -1,0 +1,1 @@
+import{a as n,c as o,G as r,ct as u,cu as p,k as l}from"./index-CDYWfsK0.js";const _={__name:"hash-doc",setup(h){const t=l(""),s=()=>{const e=u.map(c=>c.path),a=`/e${p(7)}`;if(e.includes(a)){s();return}t.value=a};return s(),(e,a)=>(n(),o("div",null,r(t.value),1))}};export{_ as default};

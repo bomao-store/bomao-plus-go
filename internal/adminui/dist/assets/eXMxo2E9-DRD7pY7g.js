@@ -1,0 +1,1 @@
+import{F as t,a as n,b as l,w as s,aa as r,k as p}from"./index-CDYWfsK0.js";const c={__name:"eXMxo2E9",setup(d){const a=p(!0);return(_,e)=>{const o=t("ele-loading");return n(),l(o,{loading:a.value},{default:s(()=>[...e[0]||(e[0]=[r("h1",{style:{padding:"60px 20px"}},"Hello",-1)])]),_:1},8,["loading"])}}};export{c as default};

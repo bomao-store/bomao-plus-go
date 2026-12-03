@@ -1,0 +1,6 @@
+.env
+bin/
+upload/
+*.log
+.DS_Store
+.idea/

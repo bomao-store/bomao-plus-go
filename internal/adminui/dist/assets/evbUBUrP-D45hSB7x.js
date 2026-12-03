@@ -1,0 +1,1 @@
+import{F as a,a as n,c as l,T as c,w as p,J as r}from"./index-CDYWfsK0.js";const _={style:{padding:"12px"}},m={__name:"evbUBUrP",setup(i){const t=e=>{console.log(e?"复制失败, "+e.message:"复制成功")};return(e,o)=>{const s=a("ele-copyable");return n(),l("div",_,[c(s,{onCopy:t},{default:p(()=>[...o[0]||(o[0]=[r("This is a copyable text.",-1)])]),_:1})])}}};export{m as default};

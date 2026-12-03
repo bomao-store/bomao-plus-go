@@ -1,0 +1,1 @@
+@charset "UTF-8";.demo-table-show-print{display:none!important}@media print{.demo-table-hide-print{display:none!important}.demo-table-show-print{display:unset!important}}

@@ -1,0 +1,6258 @@
+[
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "userMenu",
+    "method": "GET",
+    "path": "/api/auth/menu",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "获取登录用户菜单",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "updatePassword",
+    "method": "PUT",
+    "path": "/api/auth/password",
+    "authority": "sys:auth:password",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改自己密码",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "userInfo",
+    "method": "GET",
+    "path": "/api/auth/user",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "获取登录用户信息",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "updateInfo",
+    "method": "PUT",
+    "path": "/api/auth/user",
+    "authority": "sys:auth:user",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改个人信息",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "captcha",
+    "method": "GET",
+    "path": "/api/captcha",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "图形验证码",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/content/article",
+    "authority": "content:article:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/content/article",
+    "authority": "content:article:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/content/article",
+    "authority": "content:article:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/content/article-category",
+    "authority": "content:articleCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/content/article-category",
+    "authority": "content:articleCategory:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/content/article-category",
+    "authority": "content:articleCategory:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/content/article-category/batch",
+    "authority": "content:articleCategory:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/content/article-category/batch",
+    "authority": "content:articleCategory:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/content/article-category/batch",
+    "authority": "content:articleCategory:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/content/article-category/page",
+    "authority": "content:articleCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/content/article-category/{id}",
+    "authority": "content:articleCategory:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleCategoryController",
+    "javaClass": "com.bomaos.content.controller.ArticleCategoryController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/content/article-category/{id}",
+    "authority": "content:articleCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询类别",
+      "module": "类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/content/article/batch",
+    "authority": "content:article:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/content/article/batch",
+    "authority": "content:article:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/content/article/batch",
+    "authority": "content:article:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "getById",
+    "method": "GET",
+    "path": "/api/content/article/getById/{id}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "根据id查询文章（前台）",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "listCategoryArticles",
+    "method": "GET",
+    "path": "/api/content/article/list",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查询全部分类文章（前台）",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/content/article/page",
+    "authority": "content:article:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/content/article/{id}",
+    "authority": "content:article:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ArticleController",
+    "javaClass": "com.bomaos.content.controller.ArticleController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/content/article/{id}",
+    "authority": "content:article:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询文章",
+      "module": "文章管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AnalysisController",
+    "javaClass": "com.bomaos.dashboard.controller.AnalysisController",
+    "javaMethod": "balanceRankingPage",
+    "method": "GET",
+    "path": "/api/dashboard/analysis/balanceRankingPage",
+    "authority": "income:rechargeRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "统计充值排行",
+      "module": "统计面板",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AnalysisController",
+    "javaClass": "com.bomaos.dashboard.controller.AnalysisController",
+    "javaMethod": "getAnalysisData",
+    "method": "ANY",
+    "path": "/api/dashboard/analysis/getAnalysisData",
+    "authority": "income:orders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询统计数据",
+      "module": "统计面板",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AnalysisController",
+    "javaClass": "com.bomaos.dashboard.controller.AnalysisController",
+    "javaMethod": "getSaleroomList",
+    "method": "ANY",
+    "path": "/api/dashboard/analysis/getSaleroomList",
+    "authority": "income:orders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询统计数据列表",
+      "module": "统计面板",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AnalysisController",
+    "javaClass": "com.bomaos.dashboard.controller.AnalysisController",
+    "javaMethod": "memberRankingPage",
+    "method": "GET",
+    "path": "/api/dashboard/analysis/memberRankingPage",
+    "authority": "member:member:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "统计会员排行",
+      "module": "统计面板",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AnalysisController",
+    "javaClass": "com.bomaos.dashboard.controller.AnalysisController",
+    "javaMethod": "productRankingPage",
+    "method": "GET",
+    "path": "/api/dashboard/analysis/productRankingPage",
+    "authority": "product:product:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "统计产品排行",
+      "module": "统计面板",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "download",
+    "method": "GET",
+    "path": "/api/file/download/{dir}/{name:.+}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "下载原文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/file/list",
+    "authority": "sys:file:list",
+    "public": false,
+    "access": "optional",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/file/page",
+    "authority": "sys:file:list",
+    "public": false,
+    "access": "optional",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "easyUpload",
+    "method": "POST",
+    "path": "/api/file/pic_upload",
+    "authority": "sys:file:upload",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "上传文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "deleteBatch",
+    "method": "DELETE",
+    "path": "/api/file/remove/batch",
+    "authority": "sys:file:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/file/remove/{id}",
+    "authority": "sys:file:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "thumbnail",
+    "method": "GET",
+    "path": "/api/file/thumbnail/{dir}/{name:.+}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查看缩略图",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "upload",
+    "method": "POST",
+    "path": "/api/file/upload",
+    "authority": "sys:file:upload",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "上传文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "uploadEasy",
+    "method": "POST",
+    "path": "/api/file/upload-easy",
+    "authority": "sys:file:upload",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "上传文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "uploadBase64",
+    "method": "POST",
+    "path": "/api/file/upload/base64",
+    "authority": "sys:file:upload",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "上传base64文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "FileController",
+    "javaClass": "com.bomaos.common.system.controller.FileController",
+    "javaMethod": "preview",
+    "method": "GET",
+    "path": "/api/file/{dir}/{name:.+}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查看原文件",
+      "module": "文件上传下载",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/income/agent-orders",
+    "authority": "income:agentOrders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/income/agent-orders",
+    "authority": "income:agentOrders:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/income/agent-orders",
+    "authority": "income:agentOrders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/income/agent-orders/batch",
+    "authority": "income:agentOrders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/income/agent-orders/batch",
+    "authority": "income:agentOrders:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/income/agent-orders/batch",
+    "authority": "income:agentOrders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "clearUnpaid",
+    "method": "DELETE",
+    "path": "/api/income/agent-orders/clearUnpaid",
+    "authority": "income:agentOrders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "清除数据",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "create",
+    "method": "POST",
+    "path": "/api/income/agent-orders/create",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "创建代理订单（前台）",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/income/agent-orders/page",
+    "authority": "income:agentOrders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/income/agent-orders/{id}",
+    "authority": "income:agentOrders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentOrdersController",
+    "javaClass": "com.bomaos.income.controller.AgentOrdersController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/income/agent-orders/{id}",
+    "authority": "income:agentOrders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询代理订单",
+      "module": "代理订单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/income/money-record",
+    "authority": "income:moneyRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/income/money-record",
+    "authority": "income:moneyRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/income/money-record",
+    "authority": "income:moneyRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/income/money-record/batch",
+    "authority": "income:moneyRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/income/money-record/batch",
+    "authority": "income:moneyRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/income/money-record/batch",
+    "authority": "income:moneyRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "myPage",
+    "method": "GET",
+    "path": "/api/income/money-record/my-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "当前会员余额记录（前台）",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/income/money-record/page",
+    "authority": "income:moneyRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/income/money-record/{id}",
+    "authority": "income:moneyRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MoneyRecordController",
+    "javaClass": "com.bomaos.income.controller.MoneyRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/income/money-record/{id}",
+    "authority": "income:moneyRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询余额记录",
+      "module": "余额记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/income/orders",
+    "authority": "income:orders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/income/orders",
+    "authority": "income:orders:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/income/orders",
+    "authority": "income:orders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/income/orders/batch",
+    "authority": "income:orders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/income/orders/batch",
+    "authority": "income:orders:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/income/orders/batch",
+    "authority": "income:orders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "check",
+    "method": "GET",
+    "path": "/api/income/orders/check/{ordersId}",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "检测订单支付状态（前台）",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "clearSenveDaysOrder",
+    "method": "DELETE",
+    "path": "/api/income/orders/clearSenveDaysOrder",
+    "authority": "income:orders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "清除数据",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "clearUnpaid",
+    "method": "DELETE",
+    "path": "/api/income/orders/clearUnpaid",
+    "authority": "income:orders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "清除数据",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "create",
+    "method": "POST",
+    "path": "/api/income/orders/create",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "创建订单（前台）",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "delivery",
+    "method": "POST",
+    "path": "/api/income/orders/delivery",
+    "authority": "income:orders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "商品发货",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "fillOrder",
+    "method": "PUT",
+    "path": "/api/income/orders/fillOrder",
+    "authority": "income:orders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "掉单补发",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "myPage",
+    "method": "GET",
+    "path": "/api/income/orders/my-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "当前会员订单分页（前台）",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/income/orders/page",
+    "authority": "income:orders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "refund",
+    "method": "PUT",
+    "path": "/api/income/orders/refund",
+    "authority": "income:orders:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "订单退款",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "remind",
+    "method": "GET",
+    "path": "/api/income/orders/remind/{ordersId}",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "催促发货（前台）",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/income/orders/{id}",
+    "authority": "income:orders:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrdersController",
+    "javaClass": "com.bomaos.income.controller.OrdersController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/income/orders/{id}",
+    "authority": "income:orders:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询订单表",
+      "module": "订单表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/income/recharge-record",
+    "authority": "income:rechargeRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/income/recharge-record",
+    "authority": "income:rechargeRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/income/recharge-record",
+    "authority": "income:rechargeRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/income/recharge-record/batch",
+    "authority": "income:rechargeRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/income/recharge-record/batch",
+    "authority": "income:rechargeRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "updateBatch",
+    "method": "PUT",
+    "path": "/api/income/recharge-record/batch",
+    "authority": "income:rechargeRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "check",
+    "method": "GET",
+    "path": "/api/income/recharge-record/check/{rechargeRecordId}",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "检测充值状态（前台）",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "clearUnpaid",
+    "method": "DELETE",
+    "path": "/api/income/recharge-record/clearUnpaid",
+    "authority": "income:rechargeRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "清除数据",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "create",
+    "method": "POST",
+    "path": "/api/income/recharge-record/create",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "创建充值（前台）",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "myPage",
+    "method": "GET",
+    "path": "/api/income/recharge-record/my-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "当前会员充值记录（前台）",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/income/recharge-record/page",
+    "authority": "income:rechargeRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/income/recharge-record/{id}",
+    "authority": "income:rechargeRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeRecordController",
+    "javaClass": "com.bomaos.income.controller.RechargeRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/income/recharge-record/{id}",
+    "authority": "income:rechargeRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询充值记录",
+      "module": "充值记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "login",
+    "method": "POST",
+    "path": "/api/login",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "用户登录",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/marketing/agent-package",
+    "authority": "marketing:agentPackage:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/marketing/agent-package",
+    "authority": "marketing:agentPackage:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/marketing/agent-package",
+    "authority": "marketing:agentPackage:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "available",
+    "method": "GET",
+    "path": "/api/marketing/agent-package/available",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查询全部代理套餐（前台）",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/marketing/agent-package/batch",
+    "authority": "marketing:agentPackage:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/marketing/agent-package/batch",
+    "authority": "marketing:agentPackage:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/marketing/agent-package/batch",
+    "authority": "marketing:agentPackage:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "getPublic",
+    "method": "GET",
+    "path": "/api/marketing/agent-package/getById/{id}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "根据id查询代理套餐（前台）",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/marketing/agent-package/page",
+    "authority": "marketing:agentPackage:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/marketing/agent-package/{id}",
+    "authority": "marketing:agentPackage:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentPackageController",
+    "javaClass": "com.bomaos.marketing.controller.AgentPackageController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/marketing/agent-package/{id}",
+    "authority": "marketing:agentPackage:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询代理套餐表",
+      "module": "代理套餐表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/marketing/coupon",
+    "authority": "marketing:coupon:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/marketing/coupon",
+    "authority": "marketing:coupon:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/marketing/coupon",
+    "authority": "marketing:coupon:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/marketing/coupon/batch",
+    "authority": "marketing:coupon:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/marketing/coupon/batch",
+    "authority": "marketing:coupon:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/marketing/coupon/batch",
+    "authority": "marketing:coupon:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/marketing/coupon/page",
+    "authority": "marketing:coupon:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/marketing/coupon/{id}",
+    "authority": "marketing:coupon:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CouponController",
+    "javaClass": "com.bomaos.marketing.controller.CouponController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/marketing/coupon/{id}",
+    "authority": "marketing:coupon:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询优惠券",
+      "module": "优惠券管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/marketing/product-agent-price",
+    "authority": "marketing:productAgentPrice:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/marketing/product-agent-price",
+    "authority": "marketing:productAgentPrice:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/marketing/product-agent-price",
+    "authority": "marketing:productAgentPrice:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/marketing/product-agent-price/batch",
+    "authority": "marketing:productAgentPrice:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/marketing/product-agent-price/batch",
+    "authority": "marketing:productAgentPrice:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/marketing/product-agent-price/batch",
+    "authority": "marketing:productAgentPrice:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/marketing/product-agent-price/page",
+    "authority": "marketing:productAgentPrice:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/marketing/product-agent-price/{id}",
+    "authority": "marketing:productAgentPrice:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductAgentPriceController",
+    "javaClass": "com.bomaos.marketing.controller.ProductAgentPriceController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/marketing/product-agent-price/{id}",
+    "authority": "marketing:productAgentPrice:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询产品代理价格表",
+      "module": "产品代理价格表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/marketing/voucher",
+    "authority": "marketing:voucher:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/marketing/voucher",
+    "authority": "marketing:voucher:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/marketing/voucher",
+    "authority": "marketing:voucher:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/marketing/voucher/batch",
+    "authority": "marketing:voucher:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/marketing/voucher/batch",
+    "authority": "marketing:voucher:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/marketing/voucher/batch",
+    "authority": "marketing:voucher:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "exchange",
+    "method": "POST",
+    "path": "/api/marketing/voucher/exchange",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "兑换卡券（前台）",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/marketing/voucher/page",
+    "authority": "marketing:voucher:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/marketing/voucher/{id}",
+    "authority": "marketing:voucher:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "VoucherController",
+    "javaClass": "com.bomaos.marketing.controller.VoucherController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/marketing/voucher/{id}",
+    "authority": "marketing:voucher:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询兑换码",
+      "module": "兑换码管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/member/member",
+    "authority": "member:member:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/member/member",
+    "authority": "member:member:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/member/member",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/member/member-relation",
+    "authority": "member:memberRelation:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/member/member-relation",
+    "authority": "member:memberRelation:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/member/member-relation",
+    "authority": "member:memberRelation:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/member/member-relation/batch",
+    "authority": "member:memberRelation:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/member/member-relation/batch",
+    "authority": "member:memberRelation:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/member/member-relation/batch",
+    "authority": "member:memberRelation:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/member/member-relation/page",
+    "authority": "member:memberRelation:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/member/member-relation/{id}",
+    "authority": "member:memberRelation:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberRelationController",
+    "javaClass": "com.bomaos.member.controller.MemberRelationController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/member/member-relation/{id}",
+    "authority": "member:memberRelation:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询用户关系表",
+      "module": "用户关系表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "memberInfo",
+    "method": "GET",
+    "path": "/api/member/member/auth/member",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/member/member/batch",
+    "authority": "member:member:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/member/member/batch",
+    "authority": "member:member:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/member/member/batch",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "invitePage",
+    "method": "GET",
+    "path": "/api/member/member/invite-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "分页查询邀请用户（前台）",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "login",
+    "method": "POST",
+    "path": "/api/member/member/login",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/member/member/page",
+    "authority": "member:member:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "pageInvite",
+    "method": "GET",
+    "path": "/api/member/member/page-invite",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "分页查询邀请用户",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "sendEmailVerificationCode",
+    "method": "POST",
+    "path": "/api/member/member/sendEmailVerificationCode",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/member/member/state",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改会员状态",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "updateMemberInfo",
+    "method": "POST",
+    "path": "/api/member/member/updateMemberInfo",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "updateRebateMoney",
+    "method": "PUT",
+    "path": "/api/member/member/updateRebateMoney",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "更新返利金额",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "updateRebatePercentage",
+    "method": "PUT",
+    "path": "/api/member/member/updateRebatePercentage",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "更新会员返利比例",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "updateRechargeBalance",
+    "method": "PUT",
+    "path": "/api/member/member/updateRechargeBalance",
+    "authority": "member:member:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "更新会员余额",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/member/member/{id}",
+    "authority": "member:member:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MemberController",
+    "javaClass": "com.bomaos.member.controller.MemberController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/member/member/{id}",
+    "authority": "member:member:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询会员",
+      "module": "会员管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/member/rebate-record",
+    "authority": "member:rebateRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/member/rebate-record",
+    "authority": "member:rebateRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/member/rebate-record",
+    "authority": "member:rebateRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/member/rebate-record/batch",
+    "authority": "member:rebateRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/member/rebate-record/batch",
+    "authority": "member:rebateRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/member/rebate-record/batch",
+    "authority": "member:rebateRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "myPage",
+    "method": "GET",
+    "path": "/api/member/rebate-record/my-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "当前会员返利记录（前台）",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/member/rebate-record/page",
+    "authority": "member:rebateRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/member/rebate-record/{id}",
+    "authority": "member:rebateRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RebateRecordController",
+    "javaClass": "com.bomaos.member.controller.RebateRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/member/rebate-record/{id}",
+    "authority": "member:rebateRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询返利记录",
+      "module": "返利记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/member/withdraw-record",
+    "authority": "member:withdrawRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/member/withdraw-record",
+    "authority": "member:withdrawRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/member/withdraw-record",
+    "authority": "member:withdrawRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/member/withdraw-record/batch",
+    "authority": "member:withdrawRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/member/withdraw-record/batch",
+    "authority": "member:withdrawRecord:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/member/withdraw-record/batch",
+    "authority": "member:withdrawRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "createWithdraw",
+    "method": "POST",
+    "path": "/api/member/withdraw-record/createWithdraw",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "创建提现（前台）",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "finishWithdraw",
+    "method": "PUT",
+    "path": "/api/member/withdraw-record/finishWithdraw",
+    "authority": "member:withdrawRecord:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "myPage",
+    "method": "GET",
+    "path": "/api/member/withdraw-record/my-page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "当前会员提现记录（前台）",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/member/withdraw-record/page",
+    "authority": "member:withdrawRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "transferMoney",
+    "method": "POST",
+    "path": "/api/member/withdraw-record/transferMoney",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "划转佣金到余额（前台）",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/member/withdraw-record/{id}",
+    "authority": "member:withdrawRecord:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "WithdrawRecordController",
+    "javaClass": "com.bomaos.member.controller.WithdrawRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/member/withdraw-record/{id}",
+    "authority": "member:withdrawRecord:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询提现记录",
+      "module": "提现记录管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "alipay",
+    "method": "ANY",
+    "path": "/api/payment/agent/callback/alipay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "cryptomus",
+    "method": "POST",
+    "path": "/api/payment/agent/callback/cryptomus",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "epay",
+    "method": "ANY",
+    "path": "/api/payment/agent/callback/epay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "epusdt",
+    "method": "POST",
+    "path": "/api/payment/agent/callback/epusdt",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "tokenpay",
+    "method": "POST",
+    "path": "/api/payment/agent/callback/tokenpay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "AgentCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.AgentCallbackController",
+    "javaMethod": "xunhuNotifyUrl",
+    "method": "ANY",
+    "path": "/api/payment/agent/callback/xunhupay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "alipay",
+    "method": "ANY",
+    "path": "/api/payment/callback/alipay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "cryptomus",
+    "method": "POST",
+    "path": "/api/payment/callback/cryptomus",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "epay",
+    "method": "ANY",
+    "path": "/api/payment/callback/epay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "epusdt",
+    "method": "POST",
+    "path": "/api/payment/callback/epusdt",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "tokenpay",
+    "method": "POST",
+    "path": "/api/payment/callback/tokenpay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.CallbackController",
+    "javaMethod": "xunhuNotifyUrl",
+    "method": "ANY",
+    "path": "/api/payment/callback/xunhupay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "支付异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "alipay",
+    "method": "ANY",
+    "path": "/api/payment/recharge/callback/alipay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "cryptomus",
+    "method": "POST",
+    "path": "/api/payment/recharge/callback/cryptomus",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "epay",
+    "method": "ANY",
+    "path": "/api/payment/recharge/callback/epay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "epusdt",
+    "method": "POST",
+    "path": "/api/payment/recharge/callback/epusdt",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "tokenpay",
+    "method": "POST",
+    "path": "/api/payment/recharge/callback/tokenpay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RechargeCallbackController",
+    "javaClass": "com.bomaos.common.core.payment.controller.RechargeCallbackController",
+    "javaMethod": "xunhuNotifyUrl",
+    "method": "ANY",
+    "path": "/api/payment/recharge/callback/xunhupay",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "",
+      "module": "余额充值异步回调",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/product/card-secret",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/product/card-secret",
+    "authority": "product:cardSecret:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/product/card-secret",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/batch",
+    "authority": "product:cardSecret:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/product/card-secret/batch",
+    "authority": "product:cardSecret:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/product/card-secret/batch",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "allCardSecret",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/clena-all-card-secret",
+    "authority": "product:cardSecret:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "exportCardSecret",
+    "method": "GET",
+    "path": "/api/product/card-secret/export",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "导出卡密",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/product/card-secret/page",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "pageRecycle",
+    "method": "GET",
+    "path": "/api/product/card-secret/pageRecycle",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询回收站卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "recoverCard",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/recoverCard/{id}",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "恢复卡密",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "recoverCardBatch",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/recoverCardBatch",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量恢复卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "screenSecretPage",
+    "method": "GET",
+    "path": "/api/product/card-secret/screen-secret-page",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/product/card-secret/status",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改卡密状态",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "throwCard",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/throwCard/{id}",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "丢掉卡密",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "throwCardBatch",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/throwCardBatch",
+    "authority": "product:cardSecret:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/product/card-secret/{id}",
+    "authority": "product:cardSecret:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CardSecretController",
+    "javaClass": "com.bomaos.product.controller.CardSecretController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/product/card-secret/{id}",
+    "authority": "product:cardSecret:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询卡密表",
+      "module": "卡密表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/product/category",
+    "authority": "product:category:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/product/category",
+    "authority": "product:category:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/product/category",
+    "authority": "product:category:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/product/category/batch",
+    "authority": "product:category:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/product/category/batch",
+    "authority": "product:category:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/product/category/batch",
+    "authority": "product:category:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "batchCopyCategory",
+    "method": "DELETE",
+    "path": "/api/product/category/batchCopyCategroy/{id}",
+    "authority": "product:product:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量复制品类表",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/product/category/page",
+    "authority": "product:category:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/product/category/status",
+    "authority": "product:category:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改品类状态",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/product/category/{id}",
+    "authority": "product:category:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "CategoryController",
+    "javaClass": "com.bomaos.product.controller.CategoryController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/product/category/{id}",
+    "authority": "product:category:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询",
+      "module": "管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/product/classify",
+    "authority": "product:classify:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/product/classify",
+    "authority": "product:classify:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/product/classify",
+    "authority": "product:classify:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "listAll",
+    "method": "GET",
+    "path": "/api/product/classify/all-list",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查询全部分类表（前台）",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/product/classify/batch",
+    "authority": "product:classify:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/product/classify/batch",
+    "authority": "product:classify:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/product/classify/batch",
+    "authority": "product:classify:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "listPublic",
+    "method": "GET",
+    "path": "/api/product/classify/list",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查询全部分类数据（前台）",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/product/classify/page",
+    "authority": "product:classify:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/product/classify/status",
+    "authority": "product:classify:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改分类状态",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/product/classify/{id}",
+    "authority": "product:classify:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ClassifyController",
+    "javaClass": "com.bomaos.product.controller.ClassifyController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/product/classify/{id}",
+    "authority": "product:classify:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询分类表",
+      "module": "分类表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/product/product",
+    "authority": "product:product:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/product/product",
+    "authority": "product:product:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/product/product",
+    "authority": "product:product:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/product/product-category",
+    "authority": "product:productCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/product/product-category",
+    "authority": "product:productCategory:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/product/product-category",
+    "authority": "product:productCategory:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/product/product-category/batch",
+    "authority": "product:productCategory:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/product/product-category/batch",
+    "authority": "product:productCategory:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/product/product-category/batch",
+    "authority": "product:productCategory:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/product/product-category/page",
+    "authority": "product:productCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/product/product-category/{id}",
+    "authority": "product:productCategory:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductCategoryController",
+    "javaClass": "com.bomaos.product.controller.ProductCategoryController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/product/product-category/{id}",
+    "authority": "product:productCategory:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询商品类别",
+      "module": "商品类别管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/product/product/batch",
+    "authority": "product:product:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/product/product/batch",
+    "authority": "product:product:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/product/product/batch",
+    "authority": "product:product:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "batchCopyProduct",
+    "method": "DELETE",
+    "path": "/api/product/product/batchCopyProduct",
+    "authority": "product:product:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量复制商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "getHotPosts",
+    "method": "GET",
+    "path": "/api/product/product/get-hot-posts",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "热门推荐（前台）",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "getByUniqueLink",
+    "method": "GET",
+    "path": "/api/product/product/getByUniqueLink/{uniqueLink}",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "根据uniqueLink查询商品（前台）",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "listRel",
+    "method": "GET",
+    "path": "/api/product/product/list",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "查询全部商品表（前台）",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "listByClassifyId",
+    "method": "GET",
+    "path": "/api/product/product/listByClassifyId",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "按分类查询商品（前台）",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/product/product/page",
+    "authority": "product:product:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/product/product/status",
+    "authority": "product:product:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改商品状态",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/product/product/{id}",
+    "authority": "product:product:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "ProductController",
+    "javaClass": "com.bomaos.product.controller.ProductController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/product/product/{id}",
+    "authority": "product:product:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询商品表",
+      "module": "商品表管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/settings/pay-config",
+    "authority": "settings:payConfig:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/settings/pay-config",
+    "authority": "settings:payConfig:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/settings/pay-config",
+    "authority": "settings:payConfig:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/settings/pay-config/batch",
+    "authority": "settings:payConfig:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/settings/pay-config/batch",
+    "authority": "settings:payConfig:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/settings/pay-config/batch",
+    "authority": "settings:payConfig:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "enabled",
+    "method": "GET",
+    "path": "/api/settings/pay-config/enabled",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "启用中的支付配置（前台）",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "updateMobileStatus",
+    "method": "PUT",
+    "path": "/api/settings/pay-config/handlingMobileStatus",
+    "authority": "settings:payConfig:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改支付配置状态",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "updatePcStatus",
+    "method": "PUT",
+    "path": "/api/settings/pay-config/handlingPcStatus",
+    "authority": "settings:payConfig:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改支付配置状态",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/settings/pay-config/page",
+    "authority": "settings:payConfig:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/settings/pay-config/status",
+    "authority": "settings:payConfig:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改支付配置状态",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/settings/pay-config/{id}",
+    "authority": "settings:payConfig:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "PayConfigController",
+    "javaClass": "com.bomaos.settings.controller.PayConfigController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/settings/pay-config/{id}",
+    "authority": "settings:payConfig:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询支付配置",
+      "module": "支付配置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/settings/store-setting",
+    "authority": "settings:storeSetting:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/settings/store-setting",
+    "authority": "settings:storeSetting:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/settings/store-setting",
+    "authority": "settings:storeSetting:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/settings/store-setting/batch",
+    "authority": "settings:storeSetting:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/settings/store-setting/batch",
+    "authority": "settings:storeSetting:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/settings/store-setting/batch",
+    "authority": "settings:storeSetting:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "current",
+    "method": "GET",
+    "path": "/api/settings/store-setting/current",
+    "authority": "none",
+    "public": true,
+    "access": "public",
+    "operationLog": {
+      "present": false,
+      "value": "当前商店设置（前台）",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/settings/store-setting/page",
+    "authority": "settings:storeSetting:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/settings/store-setting/{id}",
+    "authority": "settings:storeSetting:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "StoreSettingController",
+    "javaClass": "com.bomaos.settings.controller.StoreSettingController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/settings/store-setting/{id}",
+    "authority": "settings:storeSetting:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询商店设置",
+      "module": "商店设置管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/dictionary",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "add",
+    "method": "POST",
+    "path": "/api/system/dictionary",
+    "authority": "sys:dict:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "添加字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/dictionary",
+    "authority": "sys:dict:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/dictionary-data",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "add",
+    "method": "POST",
+    "path": "/api/system/dictionary-data",
+    "authority": "sys:dict:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/dictionary-data",
+    "authority": "sys:dict:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/dictionary-data/batch",
+    "authority": "sys:dict:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/system/dictionary-data/batch",
+    "authority": "sys:dict:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/dictionary-data/page",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/dictionary-data/{id}",
+    "authority": "sys:dict:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryDataController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryDataController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/dictionary-data/{id}",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询字典数据",
+      "module": "字典数据管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/dictionary/batch",
+    "authority": "sys:dict:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/system/dictionary/batch",
+    "authority": "sys:dict:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/dictionary/page",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/dictionary/{id}",
+    "authority": "sys:dict:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "DictionaryController",
+    "javaClass": "com.bomaos.common.system.controller.DictionaryController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/dictionary/{id}",
+    "authority": "sys:dict:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询字典",
+      "module": "字典管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "EmailController",
+    "javaClass": "com.bomaos.common.system.controller.EmailController",
+    "javaMethod": "send",
+    "method": "POST",
+    "path": "/api/system/email",
+    "authority": "sys:email:send",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "发送邮件",
+      "module": "邮件功能",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "LoginRecordController",
+    "javaClass": "com.bomaos.common.system.controller.LoginRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/login-record",
+    "authority": "sys:login-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部登录日志",
+      "module": "登录日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "LoginRecordController",
+    "javaClass": "com.bomaos.common.system.controller.LoginRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/login-record/batch",
+    "authority": "sys:login-record:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除登录日志",
+      "module": "登录日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "LoginRecordController",
+    "javaClass": "com.bomaos.common.system.controller.LoginRecordController",
+    "javaMethod": "removeBatchAll",
+    "method": "DELETE",
+    "path": "/api/system/login-record/batch-all",
+    "authority": "sys:login-record:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "全部删除登录日志",
+      "module": "登录日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "LoginRecordController",
+    "javaClass": "com.bomaos.common.system.controller.LoginRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/login-record/page",
+    "authority": "sys:login-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询登录日志",
+      "module": "登录日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "LoginRecordController",
+    "javaClass": "com.bomaos.common.system.controller.LoginRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/login-record/{id}",
+    "authority": "sys:login-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询登录日志",
+      "module": "登录日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MainController",
+    "javaClass": "com.bomaos.common.system.controller.MainController",
+    "javaMethod": "memberCaptcha",
+    "method": "GET",
+    "path": "/api/system/main/captcha",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "卡密兑换验证码（前台）",
+      "module": "登录认证",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/menu",
+    "authority": "sys:menu:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "add",
+    "method": "POST",
+    "path": "/api/system/menu",
+    "authority": "sys:menu:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/menu",
+    "authority": "sys:menu:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/menu/batch",
+    "authority": "sys:menu:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/system/menu/batch",
+    "authority": "sys:menu:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "updateBatch",
+    "method": "PUT",
+    "path": "/api/system/menu/batch",
+    "authority": "sys:menu:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/menu/page",
+    "authority": "sys:menu:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/menu/{id}",
+    "authority": "sys:menu:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "MenuController",
+    "javaClass": "com.bomaos.common.system.controller.MenuController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/menu/{id}",
+    "authority": "sys:menu:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询菜单",
+      "module": "菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OperationRecordController",
+    "javaClass": "com.bomaos.common.system.controller.OperationRecordController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/operation-record",
+    "authority": "sys:operation-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部操作日志",
+      "module": "操作日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OperationRecordController",
+    "javaClass": "com.bomaos.common.system.controller.OperationRecordController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/operation-record/batch",
+    "authority": "sys:operation-record:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除操作日志",
+      "module": "操作日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OperationRecordController",
+    "javaClass": "com.bomaos.common.system.controller.OperationRecordController",
+    "javaMethod": "removeBatchAll",
+    "method": "DELETE",
+    "path": "/api/system/operation-record/batch-all",
+    "authority": "sys:operation-record:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "全部删除操作日志",
+      "module": "操作日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OperationRecordController",
+    "javaClass": "com.bomaos.common.system.controller.OperationRecordController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/operation-record/page",
+    "authority": "sys:operation-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "分页查询操作日志",
+      "module": "操作日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OperationRecordController",
+    "javaClass": "com.bomaos.common.system.controller.OperationRecordController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/operation-record/{id}",
+    "authority": "sys:operation-record:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": false,
+      "value": "根据id查询操作日志",
+      "module": "操作日志",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/organization",
+    "authority": "sys:org:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "add",
+    "method": "POST",
+    "path": "/api/system/organization",
+    "authority": "sys:org:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/organization",
+    "authority": "sys:org:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/organization/batch",
+    "authority": "sys:org:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/system/organization/batch",
+    "authority": "sys:org:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "updateBatch",
+    "method": "PUT",
+    "path": "/api/system/organization/batch",
+    "authority": "sys:org:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/organization/page",
+    "authority": "sys:org:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/organization/{id}",
+    "authority": "sys:org:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "OrganizationController",
+    "javaClass": "com.bomaos.common.system.controller.OrganizationController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/organization/{id}",
+    "authority": "sys:org:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询组织机构",
+      "module": "组织机构管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/role",
+    "authority": "sys:role:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/system/role",
+    "authority": "sys:role:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/role",
+    "authority": "sys:role:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleMenuController",
+    "javaClass": "com.bomaos.common.system.controller.RoleMenuController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/role-menu/{id}",
+    "authority": "sys:role:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "移除角色菜单",
+      "module": "角色菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleMenuController",
+    "javaClass": "com.bomaos.common.system.controller.RoleMenuController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/role-menu/{id}",
+    "authority": "sys:role:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询角色菜单",
+      "module": "角色菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleMenuController",
+    "javaClass": "com.bomaos.common.system.controller.RoleMenuController",
+    "javaMethod": "addRoleAuth",
+    "method": "POST",
+    "path": "/api/system/role-menu/{id}",
+    "authority": "sys:role:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加角色菜单",
+      "module": "角色菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleMenuController",
+    "javaClass": "com.bomaos.common.system.controller.RoleMenuController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/role-menu/{id}",
+    "authority": "sys:role:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改角色菜单",
+      "module": "角色菜单管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/role/batch",
+    "authority": "sys:role:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "saveBatch",
+    "method": "POST",
+    "path": "/api/system/role/batch",
+    "authority": "sys:role:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量添加角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/role/page",
+    "authority": "sys:role:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/role/{id}",
+    "authority": "sys:role:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "RoleController",
+    "javaClass": "com.bomaos.common.system.controller.RoleController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/role/{id}",
+    "authority": "sys:role:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询角色",
+      "module": "角色管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/user",
+    "authority": "sys:user:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "add",
+    "method": "POST",
+    "path": "/api/system/user",
+    "authority": "sys:user:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/user",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "list",
+    "method": "GET",
+    "path": "/api/system/user-file",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "查询全部用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "save",
+    "method": "POST",
+    "path": "/api/system/user-file",
+    "authority": "sys:auth:user",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "添加用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "update",
+    "method": "PUT",
+    "path": "/api/system/user-file",
+    "authority": "sys:auth:user",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "removeBatch",
+    "method": "DELETE",
+    "path": "/api/system/user-file/batch",
+    "authority": "sys:auth:user",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/user-file/page",
+    "authority": "none",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserFileController",
+    "javaClass": "com.bomaos.common.system.controller.UserFileController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/user-file/{id}",
+    "authority": "sys:auth:user",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除用户文件",
+      "module": "用户文件管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "deleteBatch",
+    "method": "DELETE",
+    "path": "/api/system/user/batch",
+    "authority": "sys:user:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量删除用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "removeBatch",
+    "method": "PUT",
+    "path": "/api/system/user/batch",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "existence",
+    "method": "GET",
+    "path": "/api/system/user/existence",
+    "authority": "sys:user:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "检查用户是否存在",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "importBatch",
+    "method": "POST",
+    "path": "/api/system/user/import",
+    "authority": "sys:user:save",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "导入用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "page",
+    "method": "GET",
+    "path": "/api/system/user/page",
+    "authority": "sys:user:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "分页查询用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "resetPassword",
+    "method": "PUT",
+    "path": "/api/system/user/password",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "重置密码",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "resetPasswordBatch",
+    "method": "PUT",
+    "path": "/api/system/user/password/batch",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量重置密码",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "updateStatus",
+    "method": "PUT",
+    "path": "/api/system/user/status",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "修改用户状态",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "updateStatusBatch",
+    "method": "PUT",
+    "path": "/api/system/user/status/batch",
+    "authority": "sys:user:update",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "批量修改用户状态",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "remove",
+    "method": "DELETE",
+    "path": "/api/system/user/{id}",
+    "authority": "sys:user:remove",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "删除用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  },
+  {
+    "controller": "UserController",
+    "javaClass": "com.bomaos.common.system.controller.UserController",
+    "javaMethod": "get",
+    "method": "GET",
+    "path": "/api/system/user/{id}",
+    "authority": "sys:user:list",
+    "public": false,
+    "access": "authenticated",
+    "operationLog": {
+      "present": true,
+      "value": "根据id查询用户",
+      "module": "用户管理",
+      "param": true,
+      "result": true
+    }
+  }
+]
