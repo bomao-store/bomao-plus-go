@@ -42,12 +42,12 @@ func loadJavaRoutes(t *testing.T) []javaRoute {
 
 func TestRouteParity(t *testing.T) {
 	javaRoutes := loadJavaRoutes(t)
-	if len(javaRoutes) != 368 {
-		t.Fatalf("expected 368 Java routes, got %d", len(javaRoutes))
+	if len(javaRoutes) != 367 {
+		t.Fatalf("expected 367 Java routes, got %d", len(javaRoutes))
 	}
 	goSpecs := generatedSpecs
-	if len(goSpecs) != 368 {
-		t.Fatalf("expected 368 Go specs, got %d", len(goSpecs))
+	if len(goSpecs) != 367 {
+		t.Fatalf("expected 367 Go specs, got %d", len(goSpecs))
 	}
 	type key struct{ method, path string }
 	java := map[key]javaRoute{}

@@ -193,8 +193,6 @@ func resolveHandler(h *handler.Handler, spec RouteSpec) gin.HandlerFunc {
 		return h.CardSecretSave
 	case "CardSecretController.page":
 		return h.CardSecretPage
-	case "CardSecretController.screenSecretPage":
-		return h.CardSecretScreenPage
 	case "CardSecretController.pageRecycle":
 		return h.CardSecretRecyclePage
 	case "CardSecretController.allCardSecret":

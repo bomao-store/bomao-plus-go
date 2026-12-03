@@ -90,24 +90,18 @@ func (h *Handler) CardSecretSave(c *gin.Context) {
 
 // CardSecretPage implements GET /api/product/card-secret/page.
 func (h *Handler) CardSecretPage(c *gin.Context) {
-	h.cardSecretAdminPage(c, 0, false)
-}
-
-// CardSecretScreenPage implements GET /api/product/card-secret/screen-secret-page.
-func (h *Handler) CardSecretScreenPage(c *gin.Context) {
-	h.cardSecretAdminPage(c, 0, true)
+	h.cardSecretAdminPage(c, 0)
 }
 
 // CardSecretRecyclePage implements GET /api/product/card-secret/pageRecycle.
 func (h *Handler) CardSecretRecyclePage(c *gin.Context) {
-	h.cardSecretAdminPage(c, 1, false)
+	h.cardSecretAdminPage(c, 1)
 }
 
 // cardSecretAdminPage reproduces CardSecretMapper.selectPageRel/selectPageRels:
 // the list joins the product and category names and keeps the product's card
-// type, while the screen endpoint additionally accepts a newline separated
-// card secret filter.
-func (h *Handler) cardSecretAdminPage(c *gin.Context, isDeleted int, screen bool) {
+// type.
+func (h *Handler) cardSecretAdminPage(c *gin.Context, isDeleted int) {
 	param := parseBaseParam(c)
 	tenant := web.TenantOrDefault(c, 2)
 	base := h.Svc.Store.DB.Table("sys_card_secret a").
@@ -131,24 +125,6 @@ func (h *Handler) cardSecretAdminPage(c *gin.Context, isDeleted int, screen bool
 	}
 	if v := strings.TrimSpace(c.Query("cardSecret")); v != "" {
 		base = base.Where("a.card_secret LIKE ?", "%"+v+"%")
-	}
-	if screen {
-		if v := strings.TrimSpace(c.Query("cardSecrets")); v != "" {
-			lines := strings.Split(v, "\n")
-			ors := make([]string, 0, len(lines))
-			args := make([]any, 0, len(lines))
-			for _, line := range lines {
-				line = strings.TrimSpace(line)
-				if line == "" {
-					continue
-				}
-				ors = append(ors, "a.card_secret LIKE ?")
-				args = append(args, "%"+line+"%")
-			}
-			if len(ors) > 0 {
-				base = base.Where("("+strings.Join(ors, " OR ")+")", args...)
-			}
-		}
 	}
 	if v, ok := parseIntQuery(c, "totalCount"); ok {
 		base = base.Where("a.total_count = ?", v)

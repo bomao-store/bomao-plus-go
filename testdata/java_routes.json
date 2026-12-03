@@ -3640,23 +3640,6 @@
   {
     "controller": "CardSecretController",
     "javaClass": "com.bomaos.product.controller.CardSecretController",
-    "javaMethod": "screenSecretPage",
-    "method": "GET",
-    "path": "/api/product/card-secret/screen-secret-page",
-    "authority": "product:cardSecret:list",
-    "public": false,
-    "access": "authenticated",
-    "operationLog": {
-      "present": true,
-      "value": "分页查询卡密表",
-      "module": "卡密表管理",
-      "param": true,
-      "result": true
-    }
-  },
-  {
-    "controller": "CardSecretController",
-    "javaClass": "com.bomaos.product.controller.CardSecretController",
     "javaMethod": "updateStatus",
     "method": "PUT",
     "path": "/api/product/card-secret/status",

@@ -64,6 +64,9 @@ func Run(cfg *config.Config, migrateOnly bool) error {
 	if err := repo.EnsureStockLockSchema(store.DB); err != nil {
 		return fmt.Errorf("ensure stock lock schema: %w", err)
 	}
+	if err := repo.EnsureCardScreenMenuRemoved(store.DB); err != nil {
+		return fmt.Errorf("remove card screen menu: %w", err)
+	}
 	if err := repo.EnsureFileRecordSchema(store.DB); err != nil {
 		return fmt.Errorf("ensure file record schema: %w", err)
 	}
