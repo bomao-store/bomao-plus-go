@@ -119,7 +119,11 @@ func (h *Handler) ProductSkuConfig(c *gin.Context) {
 				skus[i].UsedCount = web.Ptr(0)
 			}
 		} else {
-			skus[i].UnusedCount = web.Ptr(model.IntValue(skus[i].ManualStock))
+			available := model.IntValue(skus[i].ManualStock) - model.IntValue(skus[i].LockedStock)
+			if available < 0 {
+				available = 0
+			}
+			skus[i].UnusedCount = web.Ptr(available)
 			skus[i].UsedCount = web.Ptr(model.IntValue(skus[i].SalesVolume))
 		}
 		if skus[i].Name == nil || strings.TrimSpace(*skus[i].Name) == "" {
@@ -169,7 +173,11 @@ func (h *Handler) ProductSkuList(c *gin.Context) {
 				skus[i].UsedCount = web.Ptr(int(count.Used))
 			}
 		} else {
-			skus[i].UnusedCount = web.Ptr(model.IntValue(skus[i].ManualStock))
+			available := model.IntValue(skus[i].ManualStock) - model.IntValue(skus[i].LockedStock)
+			if available < 0 {
+				available = 0
+			}
+			skus[i].UnusedCount = web.Ptr(available)
 			skus[i].UsedCount = web.Ptr(model.IntValue(skus[i].SalesVolume))
 		}
 		if skus[i].Name == nil || strings.TrimSpace(*skus[i].Name) == "" {
@@ -529,8 +537,12 @@ func saveSkuRows(tx *gorm.DB, product *model.Product, tenant int, rows []skuSave
 			if err := tx.Create(sku).Error; err != nil {
 				return err
 			}
-		} else if err := tx.Save(sku).Error; err != nil {
-			return err
+		} else {
+			// Never write locked_stock from an admin form snapshot: unpaid
+			// orders may have updated the reservation since it was loaded.
+			if err := tx.Omit("locked_stock").Save(sku).Error; err != nil {
+				return err
+			}
 		}
 		kept[sku.SkuId] = struct{}{}
 	}
@@ -757,7 +769,7 @@ func createDefaultProductSku(tx *gorm.DB, product *model.Product) error {
 	if err == nil {
 		sku.SkuId = existing.SkuId
 		sku.CreateTime = existing.CreateTime
-		return tx.Save(sku).Error
+		return tx.Omit("locked_stock").Save(sku).Error
 	}
 	if !errors.Is(err, gorm.ErrRecordNotFound) {
 		return err

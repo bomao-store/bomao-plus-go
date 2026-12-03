@@ -106,7 +106,13 @@ func (h *Handler) loadProductSkus(products []*model.Product, member *model.Membe
 					sku.UsedCount = web.Ptr(0)
 				}
 			} else {
-				sku.UnusedCount = web.Ptr(model.IntValue(sku.ManualStock))
+				// Unpaid orders reserve manual stock in locked_stock; show only
+				// what a new order can actually buy.
+				available := model.IntValue(sku.ManualStock) - model.IntValue(sku.LockedStock)
+				if available < 0 {
+					available = 0
+				}
+				sku.UnusedCount = web.Ptr(available)
 				sku.UsedCount = web.Ptr(model.IntValue(sku.SalesVolume))
 			}
 			if sku.Name == nil || strings.TrimSpace(*sku.Name) == "" {
@@ -132,12 +138,14 @@ func (h *Handler) loadSkuCardCounts(productsByID map[int]*model.Product, skus []
 	result := map[int]skuCardCount{}
 	normalBySku := map[int]int{}   // skuId -> card_type
 	reusableBySku := map[int]int{} // skuId -> card_type
+	lockedBySku := map[int]int{}   // skuId -> reserved quantity
 	for i := range skus {
 		sku := &skus[i]
 		product, ok := productsByID[sku.ProductId]
 		if !ok || model.IntValue(product.StockSource) != 1 {
 			continue
 		}
+		lockedBySku[sku.SkuId] = model.IntValue(sku.LockedStock)
 		if model.IntValue(sku.CardType) == 1 {
 			reusableBySku[sku.SkuId] = sku.SkuId
 		} else {
@@ -160,7 +168,10 @@ func (h *Handler) loadSkuCardCounts(productsByID map[int]*model.Product, skus []
 			return nil, err
 		}
 		for _, row := range rows {
-			result[row.SkuId] = skuCardCount{Used: row.Used, Unused: row.Unused}
+			result[row.SkuId] = skuCardCount{
+				Used:   row.Used,
+				Unused: nonNegativeCount(row.Unused - int64(lockedBySku[row.SkuId])),
+			}
 		}
 	}
 	if len(reusableBySku) > 0 {
@@ -179,10 +190,20 @@ func (h *Handler) loadSkuCardCounts(productsByID map[int]*model.Product, skus []
 			return nil, err
 		}
 		for _, row := range rows {
-			result[row.SkuId] = skuCardCount{Used: row.Used, Unused: row.Unused}
+			result[row.SkuId] = skuCardCount{
+				Used:   row.Used,
+				Unused: nonNegativeCount(row.Unused - int64(lockedBySku[row.SkuId])),
+			}
 		}
 	}
 	return result, nil
+}
+
+func nonNegativeCount(value int64) int64 {
+	if value < 0 {
+		return 0
+	}
+	return value
 }
 
 func parseSkuSpecList(raw *string) []model.SkuSpecItem {

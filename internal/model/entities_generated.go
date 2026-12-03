@@ -381,6 +381,8 @@ type Orders struct {
 	Sid             *string    `gorm:"column:sid" json:"sid"`
 	TenantId        *int       `gorm:"column:tenant_id;default:2" json:"tenantId"`
 	RemindTime      *Timestamp `gorm:"column:remind_time" json:"remindTime"`
+	StockLocked     *int       `gorm:"column:stock_locked;default:0" json:"stockLocked,omitempty"`
+	StockLockExpire *Timestamp `gorm:"column:stock_lock_expire_time" json:"stockLockExpireTime,omitempty"`
 	PaymentTime     *Timestamp `gorm:"column:payment_time" json:"paymentTime"`
 	CreateTime      *Timestamp `gorm:"column:create_time;default:CURRENT_TIMESTAMP" json:"createTime"`
 	UpdateTime      *Timestamp `gorm:"column:update_time;default:CURRENT_TIMESTAMP" json:"updateTime"`
@@ -778,6 +780,7 @@ type StoreSetting struct {
 	EnableMember              *int       `gorm:"column:enable_member;default:1" json:"enableMember"`
 	EnableInviteRebate        *int       `gorm:"column:enable_invite_rebate;default:1" json:"enableInviteRebate"`
 	EnableCardExchange        *int       `gorm:"column:enable_card_exchange;default:1" json:"enableCardExchange"`
+	StockLockMinutes          *int       `gorm:"column:stock_lock_minutes;default:15" json:"stockLockMinutes"`
 	TenantId                  *int       `gorm:"column:tenant_id;default:2" json:"tenantId"`
 	CreateTime                *Timestamp `gorm:"column:create_time;default:CURRENT_TIMESTAMP" json:"createTime"`
 	UpdateTime                *Timestamp `gorm:"column:update_time;default:CURRENT_TIMESTAMP" json:"updateTime"`

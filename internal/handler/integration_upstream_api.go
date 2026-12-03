@@ -271,6 +271,7 @@ func (h *Handler) loadUpstreamCardStock(products []model.Product,
 	skuMap map[int][]model.ProductSku, tenant int) upstreamCardStock {
 	result := upstreamCardStock{skuQty: map[int]int{}}
 	cardTypes := map[int]int{}
+	lockedBySku := map[int]int{}
 	skuIDs := make([]int, 0)
 	for _, product := range products {
 		if model.IntValue(product.Status) != 1 {
@@ -281,6 +282,7 @@ func (h *Handler) loadUpstreamCardStock(products []model.Product,
 				continue
 			}
 			cardTypes[sku.SkuId] = model.IntValue(sku.CardType)
+			lockedBySku[sku.SkuId] = model.IntValue(sku.LockedStock)
 			skuIDs = append(skuIDs, sku.SkuId)
 		}
 	}
@@ -302,7 +304,11 @@ func (h *Handler) loadUpstreamCardStock(products []model.Product,
 		if cardTypes[row.SkuId] == 1 {
 			quantity = row.TotalCount
 		}
-		result.skuQty[row.SkuId] = int(quantity)
+		available := int(quantity) - lockedBySku[row.SkuId]
+		if available < 0 {
+			available = 0
+		}
+		result.skuQty[row.SkuId] = available
 	}
 	return result
 }
@@ -331,7 +337,10 @@ func buildUpstreamProduct(product model.Product, localSkus []model.ProductSku,
 		if skuActive {
 			sawActiveVariant = true
 		}
-		inventory := model.IntValue(sku.ManualStock)
+		inventory := model.IntValue(sku.ManualStock) - model.IntValue(sku.LockedStock)
+		if inventory < 0 {
+			inventory = 0
+		}
 		if model.IntValue(sku.ShippingType) == 0 {
 			inventory = cardStock.skuQuantity(sku.SkuId)
 		}
@@ -624,8 +633,7 @@ func upstreamManualForm(data map[string]any) *string {
 
 func (h *Handler) deleteUpstreamAPIOrder(orderID string) {
 	_ = h.Svc.Store.DB.Exec("DELETE FROM sys_downstream_order_ref WHERE order_id = ?", orderID).Error
-	_ = h.Svc.Store.DB.Exec("DELETE FROM sys_orders WHERE order_id = ? AND status = ?",
-		orderID, model.OrderStatusUnpaid).Error
+	h.deleteUnpaidOrderAndReleaseStock(orderID)
 }
 
 func (h *Handler) loadMemberOrder(orderID string, memberID, tenant int) *model.Orders {
@@ -773,7 +781,17 @@ func (h *Handler) UpstreamOrderCreate(c *gin.Context) {
 	order.ShippingType = sku.ShippingType
 	order.Instructions = sku.UsageInstructions
 
+	lockMinutes := h.stockLockMinutes()
 	err = h.Svc.Store.DB.Transaction(func(tx *gorm.DB) error {
+		locked, lockErr := h.lockOrderStockTx(tx, product, sku, param.Quantity, tenant, lockMinutes)
+		if lockErr != nil {
+			return lockErr
+		}
+		if locked {
+			order.StockLocked = web.Ptr(1)
+			order.StockLockExpire = model.NewTimestamp(
+				time.Now().In(model.Location()).Add(time.Duration(lockMinutes) * time.Minute))
+		}
 		if err := tx.Table("sys_orders").Create(order).Error; err != nil {
 			return err
 		}
@@ -795,6 +813,10 @@ func (h *Handler) UpstreamOrderCreate(c *gin.Context) {
 					return
 				}
 			}
+		}
+		if be, ok := web.AsBusiness(err); ok && strings.Contains(be.Message, "库存不足") {
+			upstreamError(c, http.StatusConflict, "insufficient_stock", "product stock is insufficient")
+			return
 		}
 		upstreamError(c, http.StatusInternalServerError, "internal_error", "failed to create order")
 		return
@@ -979,6 +1001,20 @@ func (h *Handler) UpstreamOrderCancel(c *gin.Context) {
 		return
 	case model.OrderStatusUnpaid:
 		if err := h.Svc.Store.DB.Transaction(func(tx *gorm.DB) error {
+			var locked model.Orders
+			if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+				Table("sys_orders").Where("order_id = ?", order.OrderId).Take(&locked).Error; err != nil {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
+					return nil
+				}
+				return err
+			}
+			if model.IntValue(locked.Status) != model.OrderStatusUnpaid {
+				return web.NewBusiness("order cannot be canceled in current status")
+			}
+			if err := h.releaseOrderStockTx(tx, &locked); err != nil {
+				return err
+			}
 			if err := tx.Exec("DELETE FROM sys_downstream_order_ref WHERE order_id = ?", order.OrderId).Error; err != nil {
 				return err
 			}

@@ -127,6 +127,10 @@ func resolveHandler(h *handler.Handler, spec RouteSpec) gin.HandlerFunc {
 		return h.OrdersDelivery
 	case "OrdersController.fillOrder":
 		return h.OrdersFillOrder
+	case "OrdersController.remove":
+		return h.OrdersRemove
+	case "OrdersController.batchRemove":
+		return h.OrdersBatchRemove
 	case "OrdersController.refund":
 		return h.OrdersRefund
 	case "OrdersController.clearUnpaid":

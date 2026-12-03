@@ -37,8 +37,10 @@ func (h *Handler) productAdminList(c *gin.Context, paged bool) {
 				(SELECT COALESCE(SUM(CASE WHEN s2.card_type = 0 THEN 1 ELSE cs.total_count END), 0)
 				 FROM sys_card_secret cs JOIN sys_product_sku s2 ON s2.sku_id = cs.sku_id
 				 WHERE s2.product_id = a.product_id AND cs.is_deleted = 0 AND cs.status = 0)
+				- (SELECT COALESCE(SUM(s3.locked_stock), 0) FROM sys_product_sku s3
+				 WHERE s3.product_id = a.product_id AND s3.deleted = 0)
 			ELSE
-				(SELECT COALESCE(SUM(s2.manual_stock), 0) FROM sys_product_sku s2
+				(SELECT COALESCE(SUM(s2.manual_stock - s2.locked_stock), 0) FROM sys_product_sku s2
 				 WHERE s2.product_id = a.product_id AND s2.deleted = 0)
 			END AS unused_count,
 			MAX(s.price) AS max_price,

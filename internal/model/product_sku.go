@@ -54,6 +54,7 @@ type ProductSku struct {
 	IsAgentPrice        *int       `gorm:"column:is_agent_price;default:0" json:"isAgentPrice"`
 	AgentPrice          *Decimal   `gorm:"column:agent_price" json:"agentPrice"`
 	ManualStock         *int       `gorm:"column:manual_stock;default:0" json:"manualStock"`
+	LockedStock         *int       `gorm:"column:locked_stock;default:0" json:"lockedStock,omitempty"`
 	SortOrder           *int       `gorm:"column:sort_order;default:1000" json:"sortOrder"`
 	Status              *int       `gorm:"column:status;default:1" json:"status"`
 	WholesaleEnabled    *int       `gorm:"column:wholesale_enabled;default:0" json:"wholesaleEnabled"`

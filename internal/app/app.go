@@ -61,6 +61,9 @@ func Run(cfg *config.Config, migrateOnly bool) error {
 	if err := repo.EnsureFeatureSchema(store.DB); err != nil {
 		return fmt.Errorf("ensure feature schema: %w", err)
 	}
+	if err := repo.EnsureStockLockSchema(store.DB); err != nil {
+		return fmt.Errorf("ensure stock lock schema: %w", err)
+	}
 	if err := repo.EnsureFileRecordSchema(store.DB); err != nil {
 		return fmt.Errorf("ensure file record schema: %w", err)
 	}
@@ -68,7 +71,7 @@ func Run(cfg *config.Config, migrateOnly bool) error {
 		return fmt.Errorf("ensure hot product schema: %w", err)
 	}
 	if migrateOnly {
-		slog.Info("additive migrations applied; physical shipping, reseller, integration, indexnow, product sku and AI schemas are ready")
+		slog.Info("additive migrations applied; physical shipping, reseller, integration, indexnow, product sku, AI and stock lock schemas are ready")
 		return nil
 	}
 
@@ -95,6 +98,9 @@ func Run(cfg *config.Config, migrateOnly bool) error {
 	integrationService := integration.New(cfg, store.DB)
 	integrationWorker := worker.NewIntegration(store.DB, redisClient, integrationService)
 	integrationWorker.Start(appCtx)
+
+	stockLockWorker := worker.NewStockLockRelease(store.DB, redisClient)
+	stockLockWorker.Start(appCtx)
 
 	h := handler.New(svc, cfg)
 	engine := router.New(cfg, svc, h)

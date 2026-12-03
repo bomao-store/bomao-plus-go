@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strconv"
@@ -18,11 +19,12 @@ import (
 )
 
 type PaymentResult struct {
-	OrderID     *string          `json:"orderId"`
-	TotalAmount *decimal.Decimal `json:"totalAmount"`
-	PaymentType *string          `json:"paymentType"`
-	PaymentMsg  *string          `json:"paymentMsg"`
-	PaymentURL  *string          `json:"paymentUrl"`
+	OrderID             *string          `json:"orderId"`
+	TotalAmount         *decimal.Decimal `json:"totalAmount"`
+	PaymentType         *string          `json:"paymentType"`
+	PaymentMsg          *string          `json:"paymentMsg"`
+	PaymentURL          *string          `json:"paymentUrl"`
+	StockLockExpireTime *model.Timestamp `json:"stockLockExpireTime,omitempty"`
 }
 
 type CreateOrdersParam struct {
@@ -57,34 +59,36 @@ type OrdersParam struct {
 }
 
 type OrdersDTO struct {
-	OrderId         *string          `json:"orderId"`
-	Status          *int             `json:"status"`
-	Number          *int             `json:"number"`
-	CategoryEnabled *int             `json:"categoryEnabled"`
-	ProductId       *int             `json:"productId"`
-	SkuId           *int             `json:"skuId"`
-	SkuName         *string          `json:"skuName"`
-	SpecSnapshot    *string          `json:"specSnapshot"`
-	SpecText        *string          `json:"specText"`
-	CoverImage      *string          `json:"coverImage"`
-	ProductName     *string          `json:"productName"`
-	UniqueLink      *string          `json:"uniqueLink"`
-	CategoryName    *string          `json:"categoryName"`
-	ShippingType    *int             `json:"shippingType"`
-	CardType        *int             `json:"cardType"`
-	PaymentType     *string          `json:"paymentType"`
-	SerialNumber    *string          `json:"serialNumber"`
-	TotalAmount     *decimal.Decimal `json:"totalAmount"`
-	CardSecretInfo  *string          `json:"cardSecretInfo"`
-	Instructions    *string          `json:"instructions"`
-	ReceiverName    *string          `json:"receiverName"`
-	ReceiverPhone   *string          `json:"receiverPhone"`
-	ReceiverAddress *string          `json:"receiverAddress"`
-	ShippingCompany *string          `json:"shippingCompany"`
-	TrackingNumber  *string          `json:"trackingNumber"`
-	ShippedTime     *model.Timestamp `json:"shippedTime"`
-	PaymentTime     *model.Timestamp `json:"paymentTime"`
-	CreateTime      *model.Timestamp `json:"createTime"`
+	OrderId             *string          `json:"orderId"`
+	Status              *int             `json:"status"`
+	Number              *int             `json:"number"`
+	CategoryEnabled     *int             `json:"categoryEnabled"`
+	ProductId           *int             `json:"productId"`
+	SkuId               *int             `json:"skuId"`
+	SkuName             *string          `json:"skuName"`
+	SpecSnapshot        *string          `json:"specSnapshot"`
+	SpecText            *string          `json:"specText"`
+	CoverImage          *string          `json:"coverImage"`
+	ProductName         *string          `json:"productName"`
+	UniqueLink          *string          `json:"uniqueLink"`
+	CategoryName        *string          `json:"categoryName"`
+	ShippingType        *int             `json:"shippingType"`
+	CardType            *int             `json:"cardType"`
+	PaymentType         *string          `json:"paymentType"`
+	SerialNumber        *string          `json:"serialNumber"`
+	TotalAmount         *decimal.Decimal `json:"totalAmount"`
+	CardSecretInfo      *string          `json:"cardSecretInfo"`
+	Instructions        *string          `json:"instructions"`
+	ReceiverName        *string          `json:"receiverName"`
+	ReceiverPhone       *string          `json:"receiverPhone"`
+	ReceiverAddress     *string          `json:"receiverAddress"`
+	ShippingCompany     *string          `json:"shippingCompany"`
+	TrackingNumber      *string          `json:"trackingNumber"`
+	ShippedTime         *model.Timestamp `json:"shippedTime"`
+	StockLocked         *int             `json:"stockLocked,omitempty"`
+	StockLockExpireTime *model.Timestamp `json:"stockLockExpireTime,omitempty"`
+	PaymentTime         *model.Timestamp `json:"paymentTime"`
+	CreateTime          *model.Timestamp `json:"createTime"`
 }
 
 // OrdersMyPage implements GET /api/income/orders/my-page.
@@ -205,6 +209,7 @@ func (h *Handler) ordersMemberQuery(param OrdersParam, tenant int) *gorm.DB {
 			a.shipping_type, a.payment_type, a.serial_number, a.total_amount, a.card_secret_info, a.instructions,
 			a.receiver_name, a.receiver_phone, a.receiver_address,
 			a.shipping_company, a.tracking_number, a.shipped_time,
+			a.stock_locked, a.stock_lock_expire_time,
 			a.payment_time, a.create_time, p.name AS product_name,
 			CASE WHEN EXISTS (SELECT 1 FROM sys_product_spec_group g WHERE g.product_id = p.product_id AND g.deleted = 0)
 				THEN 1 ELSE 0 END AS category_enabled,
@@ -364,7 +369,17 @@ func (h *Handler) OrdersCreate(c *gin.Context) {
 		web.WriteFail(c, "付款失败，您的余额不足")
 		return
 	}
+	lockMinutes := h.stockLockMinutes()
 	if err := h.Svc.Store.Transaction(func(tx *gorm.DB) error {
+		locked, lockErr := h.lockOrderStockTx(tx, product, sku, *param.Number, tenant, lockMinutes)
+		if lockErr != nil {
+			return lockErr
+		}
+		if locked {
+			order.StockLocked = web.Ptr(1)
+			order.StockLockExpire = model.NewTimestamp(
+				time.Now().In(model.Location()).Add(time.Duration(lockMinutes) * time.Minute))
+		}
 		if err := tx.Table("sys_orders").Create(order).Error; err != nil {
 			return err
 		}
@@ -388,8 +403,7 @@ func (h *Handler) OrdersCreate(c *gin.Context) {
 				"update_time": time.Now().In(model.Location()),
 			})
 		if deduct.Error != nil || deduct.RowsAffected == 0 {
-			_ = h.Svc.Store.DB.Table("sys_reseller_order_snapshot").Where("order_id = ?", order.OrderId).Delete(nil)
-			_ = h.Svc.Store.DB.Table("sys_orders").Where("order_id = ?", order.OrderId).Delete(nil)
+			h.deleteUnpaidOrderAndReleaseStock(order.OrderId)
 			web.WriteFail(c, "付款失败，您的余额不足")
 			return
 		}
@@ -401,8 +415,7 @@ func (h *Handler) OrdersCreate(c *gin.Context) {
 					"balance":     gorm.Expr("balance + ?", total),
 					"update_time": time.Now().In(model.Location()),
 				}).Error
-			_ = h.Svc.Store.DB.Table("sys_reseller_order_snapshot").Where("order_id = ?", order.OrderId).Delete(nil)
-			_ = h.Svc.Store.DB.Table("sys_orders").Where("order_id = ? AND status = 0", order.OrderId).Delete(nil)
+			h.deleteUnpaidOrderAndReleaseStock(order.OrderId)
 			web.Write(c, web.Result{Code: 1, Message: err.Error()})
 			return
 		}
@@ -427,6 +440,7 @@ func (h *Handler) OrdersCreate(c *gin.Context) {
 	web.WriteOK(c, PaymentResult{
 		OrderID: web.Ptr(order.OrderId), TotalAmount: &total, PaymentType: param.PaymentType,
 		PaymentMsg: web.Ptr("订单创建成功"), PaymentURL: &url,
+		StockLockExpireTime: order.StockLockExpire,
 	})
 }
 
@@ -538,29 +552,26 @@ func (h *Handler) checkOrderInventory(product *model.Product, sku *model.Product
 	if sku == nil {
 		return errors.New("商品规格不存在")
 	}
+	// Unpaid orders reserve stock in locked_stock; only the remainder can be
+	// sold to a new order.
+	lockedStock := model.IntValue(sku.LockedStock)
 	if model.IntValue(product.StockSource) == 1 {
-		q := h.Svc.Store.DB.Table("sys_card_secret").
-			Where("sku_id = ? AND status = 0 AND is_deleted = 0 AND tenant_id = ?",
-				sku.SkuId, tenant)
-		if model.IntValue(sku.CardType) == 0 {
-			var count int64
-			q.Count(&count)
-			if count < int64(number) {
-				return errors.New("该商品库存不足")
-			}
-		} else {
-			// A shared card is consumed from a single row. Require one row to
-			// have enough remaining capacity for the whole order instead of
-			// delivering the same secret more times than it can support.
-			var card model.CardSecret
-			if err := q.Where("total_count >= ?", number).Take(&card).Error; err != nil ||
-				card.TotalCount == nil || *card.TotalCount < number {
-				return errors.New("该商品库存不足")
-			}
+		available, maxRow, err := cardStockAvailability(h.Svc.Store.DB, sku, tenant)
+		if err != nil {
+			return err
+		}
+		if available-lockedStock < number {
+			return errors.New("该商品库存不足")
+		}
+		// A shared card is consumed from a single row. Require one row to
+		// have enough remaining capacity for the whole order instead of
+		// delivering the same secret more times than it can support.
+		if model.IntValue(sku.CardType) == 1 && maxRow < number {
+			return errors.New("该商品库存不足")
 		}
 		return nil
 	}
-	if model.IntValue(sku.ManualStock) < number {
+	if model.IntValue(sku.ManualStock)-lockedStock < number {
 		return errors.New("该商品库存不足")
 	}
 	return nil
@@ -703,6 +714,17 @@ func (h *Handler) OrdersFillOrder(c *gin.Context) {
 func (h *Handler) OrdersClearUnpaid(c *gin.Context) {
 	tenant := web.TenantOrDefault(c, 2)
 	err := h.Svc.Store.Transaction(func(tx *gorm.DB) error {
+		var orders []model.Orders
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Table("sys_orders").
+			Where("status = 0 AND tenant_id = ?", tenant).Find(&orders).Error; err != nil {
+			return err
+		}
+		for i := range orders {
+			if err := h.releaseOrderStockTx(tx, &orders[i]); err != nil {
+				return err
+			}
+		}
 		if err := tx.Exec(`DELETE FROM sys_reseller_order_snapshot
 			WHERE order_id IN (SELECT order_id FROM sys_orders WHERE status = 0 AND tenant_id = ?)`,
 			tenant).Error; err != nil {
@@ -720,6 +742,18 @@ func (h *Handler) OrdersClearUnpaid(c *gin.Context) {
 // OrdersClearSevenDays implements DELETE /api/income/orders/clearSenveDaysOrder.
 func (h *Handler) OrdersClearSevenDays(c *gin.Context) {
 	err := h.Svc.Store.Transaction(func(tx *gorm.DB) error {
+		var orders []model.Orders
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Table("sys_orders").
+			Where("stock_locked = 1 AND create_time <= CURDATE() - INTERVAL 7 DAY").
+			Find(&orders).Error; err != nil {
+			return err
+		}
+		for i := range orders {
+			if err := h.releaseOrderStockTx(tx, &orders[i]); err != nil {
+				return err
+			}
+		}
 		if err := tx.Exec(`DELETE FROM sys_card_secret WHERE card_secret IN (
 			SELECT TRIM(card_secret) FROM sys_orders o
 			WHERE o.create_time <= CURDATE() - INTERVAL 7 DAY
@@ -733,6 +767,92 @@ func (h *Handler) OrdersClearSevenDays(c *gin.Context) {
 		return
 	}
 	web.WriteOKMessage(c, "成功清理未支付订单", nil)
+}
+
+// OrdersRemove implements DELETE /api/income/orders/{id}.
+func (h *Handler) OrdersRemove(c *gin.Context) {
+	id := strings.TrimSpace(c.Param("id"))
+	if id == "" {
+		web.WriteFail(c, "参数不正确")
+		return
+	}
+	if err := h.removeOrdersTx([]string{id}, web.TenantOrDefault(c, 2)); err != nil {
+		web.RespondError(c, err)
+		return
+	}
+	web.WriteOKMessage(c, "删除成功", nil)
+}
+
+// OrdersBatchRemove implements DELETE /api/income/orders/batch.
+func (h *Handler) OrdersBatchRemove(c *gin.Context) {
+	body, err := c.GetRawData()
+	if err != nil {
+		web.WriteFail(c, "参数格式错误")
+		return
+	}
+	ids, err := parseOrderIDs(body)
+	if err != nil || len(ids) == 0 {
+		web.WriteFail(c, "参数不能为空")
+		return
+	}
+	if err := h.removeOrdersTx(ids, web.TenantOrDefault(c, 2)); err != nil {
+		web.RespondError(c, err)
+		return
+	}
+	web.WriteOKMessage(c, "删除成功", nil)
+}
+
+// removeOrdersTx deletes orders after returning their stock reservations to
+// the sellable pool, so an admin cleanup cannot leak locked stock.
+func (h *Handler) removeOrdersTx(ids []string, tenant int) error {
+	return h.Svc.Store.Transaction(func(tx *gorm.DB) error {
+		var orders []model.Orders
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Table("sys_orders").
+			Where("order_id IN ? AND tenant_id = ?", ids, tenant).
+			Find(&orders).Error; err != nil {
+			return err
+		}
+		for i := range orders {
+			if err := h.releaseOrderStockTx(tx, &orders[i]); err != nil {
+				return err
+			}
+			if err := tx.Table("sys_reseller_order_snapshot").
+				Where("order_id = ?", orders[i].OrderId).Delete(nil).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Table("sys_orders").
+			Where("order_id IN ? AND tenant_id = ?", ids, tenant).Delete(nil).Error
+	})
+}
+
+func parseOrderIDs(body []byte) ([]string, error) {
+	var raw []json.RawMessage
+	if err := json.Unmarshal(body, &raw); err != nil {
+		var wrapper struct {
+			Ids []json.RawMessage `json:"ids"`
+		}
+		if err2 := json.Unmarshal(body, &wrapper); err2 != nil {
+			return nil, err2
+		}
+		raw = wrapper.Ids
+	}
+	ids := make([]string, 0, len(raw))
+	for _, item := range raw {
+		var text string
+		if err := json.Unmarshal(item, &text); err == nil {
+			if text = strings.TrimSpace(text); text != "" {
+				ids = append(ids, text)
+			}
+			continue
+		}
+		var number json.Number
+		if err := json.Unmarshal(item, &number); err == nil {
+			ids = append(ids, number.String())
+		}
+	}
+	return ids, nil
 }
 
 // OrdersRefund implements PUT /api/income/orders/refund.
@@ -917,6 +1037,14 @@ func (h *Handler) processOrderPayment(orderID, transactionID string) error {
 			"status": model.OrderStatusPaid, "serial_number": transactionID,
 			"payment_time": now, "update_time": now,
 		}
+		// Convert the reservation into a real sale before card secrets or
+		// manual stock are consumed. Other unpaid orders keep their locks.
+		if model.IntValue(order.StockLocked) == 1 {
+			if err := h.consumeOrderStockLockTx(tx, &order); err != nil {
+				return err
+			}
+			updates["stock_locked"] = 0
+		}
 		shippingType := model.IntValue(sku.ShippingType)
 		cardType := model.IntValue(sku.CardType)
 		number := model.IntValue(order.Number)
@@ -926,10 +1054,23 @@ func (h *Handler) processOrderPayment(orderID, transactionID string) error {
 			// and local stock are not consumed here.
 			updates["status"] = model.OrderStatusManual
 		} else if useCardStock {
+			remainingLocked, err := h.remainingLockedStockTx(tx, sku.SkuId)
+			if err != nil {
+				return err
+			}
 			q := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
 				Table("sys_card_secret").
 				Where("sku_id = ? AND status = 0 AND is_deleted = 0", sku.SkuId)
 			if cardType == 0 {
+				var available int64
+				if err := tx.Table("sys_card_secret").
+					Where("sku_id = ? AND status = 0 AND is_deleted = 0", sku.SkuId).
+					Count(&available).Error; err != nil {
+					return err
+				}
+				if int(available)-remainingLocked < number {
+					return web.NewBusiness("商品库存不足")
+				}
 				var cards []model.CardSecret
 				if err := q.Limit(number).Find(&cards).Error; err != nil {
 					return err
@@ -950,6 +1091,16 @@ func (h *Handler) processOrderPayment(orderID, transactionID string) error {
 				}
 				updates["card_secret_info"] = strings.Join(values, "\n")
 			} else {
+				var available int64
+				if err := tx.Table("sys_card_secret").
+					Select("COALESCE(SUM(total_count),0)").
+					Where("sku_id = ? AND status = 0 AND is_deleted = 0", sku.SkuId).
+					Scan(&available).Error; err != nil {
+					return err
+				}
+				if int(available)-remainingLocked < number {
+					return web.NewBusiness("商品库存不足")
+				}
 				var card model.CardSecret
 				if err := q.Where("total_count >= ?", number).Take(&card).Error; err != nil ||
 					card.TotalCount == nil || *card.TotalCount < number {
@@ -984,8 +1135,10 @@ func (h *Handler) processOrderPayment(orderID, transactionID string) error {
 			} else {
 				updates["status"] = model.OrderStatusManual
 			}
+			// The order's own reservation was already released above, so
+			// locked_stock now only contains other unpaid orders.
 			result := tx.Table("sys_product_sku").
-				Where("sku_id = ? AND manual_stock >= ?", sku.SkuId, number).
+				Where("sku_id = ? AND manual_stock - locked_stock >= ?", sku.SkuId, number).
 				Updates(map[string]any{
 					"manual_stock": gorm.Expr("manual_stock - ?", number),
 					"sales_volume": gorm.Expr("sales_volume + ?", number),
