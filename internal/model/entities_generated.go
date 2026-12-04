@@ -744,6 +744,8 @@ type StoreSetting struct {
 	WebsiteIcon               *string    `gorm:"column:website_icon" json:"websiteIcon"`
 	Introduction              *string    `gorm:"column:introduction" json:"introduction"`
 	Placard                   *string    `gorm:"column:placard" json:"placard"`
+	ShowHomeReviews           *int       `gorm:"column:show_home_reviews;default:1" json:"showHomeReviews"`
+	HomeCarouselMode          *int       `gorm:"column:home_carousel_mode;default:0" json:"homeCarouselMode"`
 	IsDialogMessage           *int       `gorm:"column:is_dialog_message;default:0" json:"isDialogMessage"`
 	DialogMessage             *string    `gorm:"column:dialog_message" json:"dialogMessage"`
 	RebateRatio               *int       `gorm:"column:rebate_ratio" json:"rebateRatio"`

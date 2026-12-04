@@ -648,6 +648,8 @@ CREATE TABLE IF NOT EXISTS `sys_store_setting` (
   `website_icon` varchar(255) NOT NULL COMMENT '网站图标',
   `introduction` text NOT NULL COMMENT '网站介绍',
   `placard` text NOT NULL COMMENT '首页公告',
+  `show_home_reviews` int NOT NULL DEFAULT '1' COMMENT '是否显示首页客户评价',
+  `home_carousel_mode` int NOT NULL DEFAULT '0' COMMENT '首页轮播模式：0图片轮播，1文本公告',
   `is_dialog_message` int NOT NULL DEFAULT '0' COMMENT '是否开启弹窗通知',
   `dialog_message` text COMMENT '弹窗通知',
   `rebate_ratio` int NOT NULL COMMENT '返利比例',
