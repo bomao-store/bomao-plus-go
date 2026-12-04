@@ -1,0 +1,1 @@
+import{bg as c,bh as i,a as n,c as l,aa as e,G as a,e as s}from"./index-8YG7cjfz.js";const r={style:{padding:"12px"}},m={__name:"ea3VdMa4",setup(_){const{mobile:o}=c(),{mobileDevice:t}=i();return(d,p)=>(n(),l("div",r,[e("div",null,a(s(o)?"当前是移动端小屏幕":"当前是PC大屏幕"),1),e("div",null,a(s(t)?"当前是移动端触摸设备":"当前是非触摸设备"),1)]))}};export{m as default};

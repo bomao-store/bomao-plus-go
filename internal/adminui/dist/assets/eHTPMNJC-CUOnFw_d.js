@@ -1,1 +1,0 @@
-import{_ as t,F as o,a as c,c as n,T as r}from"./index-C_Ep6QBZ.js";const s={},a={style:{padding:"12px"}};function _(l,d){const e=o("ele-breadcrumb");return c(),n("div",a,[r(e,{items:[{title:"首页",to:"/"},{title:"系统管理"},{title:"用户管理"}]})])}const m=t(s,[["render",_]]);export{m as default};

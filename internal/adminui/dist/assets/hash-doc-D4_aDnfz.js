@@ -1,1 +1,0 @@
-import{a as n,c as o,G as r,cs as u,ct as p,k as l}from"./index-C_Ep6QBZ.js";const _={__name:"hash-doc",setup(h){const t=l(""),s=()=>{const e=u.map(c=>c.path),a=`/e${p(7)}`;if(e.includes(a)){s();return}t.value=a};return s(),(e,a)=>(n(),o("div",null,r(t.value),1))}};export{_ as default};

@@ -1,1 +1,0 @@
-import{_ as a,t}from"./util-DodK-F5k.js";var g=a((o,e)=>{let n;return e==="sandbox"&&(n=t("#i"+o)),(e==="sandbox"?t(n.nodes()[0].contentDocument.body):t("body")).select(`[id="${o}"]`)},"getDiagramElement");export{g};
